@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bevacizumab — Cutting a Tumor's Supply Lines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F5;
+      --bg-alt: #F2EFE9;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --ink-muted: #4B5563;
+      --ink-soft: #6B7280;
+      --border: #E5E1D8;
+
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-light: #CCFBF1;
+      --crimson: #D93848;
+      --crimson-soft: #FEE2E2;
+      --amber: #D98A16;
+      --amber-light: #FEF3C7;
+      --lab-bg: #0B1120;
+      --lab-panel: #131C31;
+      --lab-border: #23304C;
+
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 2px 10px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 12px 32px rgba(17, 24, 39, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: transparent;
+      z-index: 100;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--amber), var(--crimson));
+      transition: width 0.08s linear;
+    }
+
+    /* Navigation */
+    header.site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(250, 249, 245, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: var(--lab-bg);
+      display: grid;
+      place-items: center;
+    }
+    .brand span.sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+      font-weight: 500;
+      padding-left: 8px;
+      border-left: 1px solid var(--border);
+    }
+    nav.nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+    nav.nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav.nav-links a:hover { color: var(--teal-dark); }
+    .nav-cta {
+      background: var(--ink);
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      transition: transform 0.2s, background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    section { padding: 92px 0; }
+    section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    /* Typography helpers */
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--teal);
+      display: inline-block;
+    }
+    h1, h2, h3 {
+      font-family: var(--serif);
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    h1 { font-size: clamp(2.5rem, 5.2vw, 4.2rem); font-weight: 600; }
+    h2 { font-size: clamp(1.9rem, 3.4vw, 2.85rem); font-weight: 600; margin-bottom: 16px; }
+    h3 { font-size: 1.35rem; font-weight: 600; }
+    .lead {
+      font-size: 1.125rem;
+      color: var(--ink-muted);
+      max-width: 62ch;
+      line-height: 1.7;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 72px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--teal-dark);
+      font-weight: 400;
+    }
+    .hero-desc {
+      margin: 24px 0 32px;
+      font-size: 1.15rem;
+      color: var(--ink-muted);
+      max-width: 54ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--teal-dark);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.22);
+    }
+    .btn-primary:hover { background: #0B5D56; transform: translateY(-2px); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+    /* Hero Visual Card */
+    .hero-card {
+      background: var(--lab-bg);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      color: #F8FAFC;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(11, 17, 32, 0.22);
+      border: 1px solid var(--lab-border);
+    }
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #94A3B8;
+      margin-bottom: 12px;
+    }
+    .pulse-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #2DD4BF;
+      box-shadow: 0 0 12px #2DD4BF;
+      margin-right: 6px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    #heroCanvas {
+      width: 100%;
+      height: 310px;
+      display: block;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 45%, #16223D 0%, #0B1120 75%);
+    }
+    .hero-card-caption {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: #CBD5E1;
+      gap: 12px;
+    }
+    .legend-inline {
+      display: flex;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .legend-inline span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot-teal { width: 8px; height: 8px; border-radius: 50%; background: #2DD4BF; }
+    .dot-amber { width: 8px; height: 8px; border-radius: 50%; background: #FBBF24; }
+
+    /* Quick Facts Strip */
+    .facts-strip {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .fact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .fact-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .fact-value {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .fact-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Chapter 1: Problem & Condition */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .toggle-pills {
+      display: inline-flex;
+      background: var(--bg-alt);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .toggle-pill {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toggle-pill.active {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .diagram-box {
+      background: #FDFCFA;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .indication-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--crimson);
+    }
+
+    /* Chapter 2: Interactive Antibody Anatomy */
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: stretch;
+      margin-top: 36px;
+    }
+    .anatomy-canvas {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .ab-part {
+      cursor: pointer;
+      transition: opacity 0.2s, filter 0.2s, transform 0.2s;
+    }
+    .ab-part:hover { filter: brightness(1.08); }
+    .ab-part.selected { filter: drop-shadow(0 0 10px rgba(13, 148, 136, 0.45)); }
+    .inspector-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .part-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .part-tab {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .part-tab.active {
+      background: var(--teal-dark);
+      border-color: var(--teal-dark);
+      color: #fff;
+    }
+    .plain-box {
+      background: var(--teal-light);
+      color: #115E59;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 500;
+      margin: 16px 0;
+    }
+    .science-note {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 14px;
+    }
+    .science-note strong { color: var(--ink); }
+
+    /* Molecular Size Comparison */
+    .scale-card {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .scale-bars {
+      margin-top: 22px;
+      display: grid;
+      gap: 16px;
+    }
+    .scale-row {
+      display: grid;
+      grid-template-columns: 185px 1fr 125px;
+      gap: 16px;
+      align-items: center;
+    }
+    .scale-track {
+      height: 18px;
+      background: var(--bg-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .scale-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Chapter 3: DARK INTERACTIVE SIMULATOR */
+    section.simulator-section {
+      background: var(--lab-bg);
+      color: #F8FAFC;
+      padding: 96px 0;
+      position: relative;
+    }
+    section.simulator-section h2,
+    section.simulator-section h3 { color: #FFFFFF; }
+    section.simulator-section .eyebrow { color: #2DD4BF; }
+    section.simulator-section .eyebrow::before { background: #2DD4BF; }
+    section.simulator-section .lead { color: #94A3B8; }
+
+    .sim-shell {
+      margin-top: 36px;
+      background: var(--lab-panel);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+    .sim-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--lab-border);
+      background: rgba(11, 17, 32, 0.65);
+    }
+    .sim-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sim-step-btn {
+      background: transparent;
+      border: 1px solid var(--lab-border);
+      color: #CBD5E1;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sim-step-btn:hover { border-color: #38BDF8; color: #fff; }
+    .sim-step-btn.active {
+      background: #0D9488;
+      border-color: #14B8A6;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(20, 184, 166, 0.35);
+    }
+    .status-badge {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-danger { background: rgba(217, 56, 72, 0.18); color: #FDA4AF; border: 1px solid rgba(217, 56, 72, 0.4); }
+    .status-safe { background: rgba(20, 184, 166, 0.18); color: #5EEAD4; border: 1px solid rgba(20, 184, 166, 0.4); }
+
+    .sim-main {
+      display: grid;
+      grid-template-columns: 1.55fr 0.75fr;
+    }
+    .sim-canvas-wrap {
+      position: relative;
+      min-height: 460px;
+      background: radial-gradient(circle at 22% 50%, rgba(217, 56, 72, 0.12), transparent 52%),
+                  radial-gradient(circle at 82% 50%, rgba(20, 184, 166, 0.08), transparent 45%),
+                  #090F1E;
+    }
+    #moaCanvas {
+      width: 100%;
+      height: 460px;
+      display: block;
+    }
+    .sim-sidebar {
+      padding: 24px;
+      border-left: 1px solid var(--lab-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      background: rgba(15, 23, 42, 0.65);
+    }
+    .sim-narrative h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: #F8FAFC;
+    }
+    .sim-narrative p {
+      font-size: 14px;
+      color: #CBD5E1;
+      line-height: 1.65;
+    }
+    .control-box {
+      background: rgba(11, 17, 32, 0.7);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .control-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: #E2E8F0;
+      margin-bottom: 10px;
+    }
+    .dose-slider {
+      width: 100%;
+      accent-color: #14B8A6;
+      cursor: pointer;
+    }
+    .deploy-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: none;
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #14B8A6, #0D9488);
+      color: #042F2E;
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .deploy-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .deploy-btn.active-clear {
+      background: #1E293B;
+      color: #E2E8F0;
+      border: 1px solid #334155;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .metric {
+      background: rgba(11, 17, 32, 0.6);
+      border: 1px solid var(--lab-border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .metric-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #94A3B8;
+      text-transform: uppercase;
+    }
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-top: 4px;
+      color: #F8FAFC;
+    }
+    .sim-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 14px 22px;
+      border-top: 1px solid var(--lab-border);
+      background: rgba(11, 17, 32, 0.8);
+      font-size: 12.5px;
+      color: #CBD5E1;
+    }
+    .sim-legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .nuance-banner {
+      margin-top: 24px;
+      background: rgba(20, 184, 166, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .nuance-banner p { color: #CBD5E1; font-size: 14.5px; }
+    .nuance-banner strong { color: #5EEAD4; }
+
+    /* Chapter 4: How It's Taken */
+    .delivery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .delivery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .delivery-card.highlight {
+      border-color: var(--teal);
+      box-shadow: 0 12px 32px rgba(13, 148, 136, 0.08);
+    }
+    .badge-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .badge-no { background: var(--crimson-soft); color: #991B1B; }
+    .badge-yes { background: var(--teal-light); color: #115E59; }
+
+    .cycle-timeline {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .cycle-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .cycle-step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .cycle-time {
+      font-family: var(--mono);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+
+    /* Chapter 5: Insights (Timeline & Comparison) */
+    .timeline-wrap {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .timeline-years {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .year-btn {
+      text-align: left;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .year-btn:hover { border-color: var(--teal); }
+    .year-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .year-btn .yr {
+      font-family: var(--mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .year-btn .yr-title {
+      font-size: 13px;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+    .timeline-detail {
+      background: var(--bg-alt);
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      border-left: 4px solid var(--teal);
+    }
+    .timeline-detail h3 { margin-bottom: 8px; }
+
+    /* Comparison Table */
+    .compare-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .compare-list {
+      list-style: none;
+      margin-top: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .compare-list li {
+      padding-left: 22px;
+      position: relative;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+    .compare-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+    .compare-card.chemo .compare-list li::before { color: var(--amber); }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: #94A3B8;
+      padding: 56px 0;
+      font-size: 14px;
+    }
+    footer strong { color: #F8FAFC; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid, .split-2, .anatomy-grid, .sim-main, .delivery-grid, .compare-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .facts-strip, .cycle-steps, .timeline-years {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .sim-sidebar { border-left: none; border-top: 1px solid var(--lab-border); }
+      nav.nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .facts-strip, .cycle-steps, .timeline-years { grid-template-columns: 1fr; }
+      .scale-row { grid-template-columns: 1fr; gap: 6px; }
+      section { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 13V21M12 13L5 5M12 13L19 5" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="5" cy="5" r="2.2" fill="#FBBF24"/>
+            <circle cx="19" cy="5" r="2.2" fill="#FBBF24"/>
+          </svg>
+        </div>
+        Bevacizumab
+        <span class="sub">MOLECULE EXPLAINER</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#problem">The Problem</a>
+        <a href="#molecule">The Molecule</a>
+        <a href="#simulator">Live Lab</a>
+        <a href="#delivery">How It's Given</a>
+        <a href="#insights">Insights</a>
+        <a href="#simulator" class="nav-cta">Try Simulator</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">Targeted Biologic · Monoclonal Antibody</div>
+            <h1>How to Starve a Tumor <em>Without</em> Firing a Direct Shot.</h1>
+            <p class="hero-desc">
+              Tumors can't grow larger than a sesame seed without building their own private blood supply. 
+              <strong>Bevacizumab</strong> is an engineered protein that intercepts their distress signals mid-air—cutting off the supply lines before new blood vessels can form.
+            </p>
+            <div class="hero-actions">
+              <a href="#simulator" class="btn btn-primary">
+                Launch Interactive Lab
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#problem" class="btn btn-secondary">Read the 3-Minute Story</a>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span><span class="pulse-dot"></span>LIVE MOLECULAR CAPTURE</span>
+              <span>IgG1 · ~149 kDa</span>
+            </div>
+            <canvas id="heroCanvas" aria-label="Animated Y-shaped Bevacizumab antibodies capturing golden VEGF-A signals"></canvas>
+            <div class="hero-card-caption">
+              <span>Hover or move cursor inside the chamber</span>
+              <div class="legend-inline">
+                <span><i class="dot-teal"></i>Bevacizumab</span>
+                <span><i class="dot-amber"></i>VEGF-A</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="facts-strip">
+          <div class="fact-card">
+            <div class="fact-label">What It Is</div>
+            <div class="fact-value">Monoclonal Antibody</div>
+            <div class="fact-sub">Humanized IgG1 biologic protein</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-label">Molecular Target</div>
+            <div class="fact-value">VEGF-A Protein</div>
+            <div class="fact-sub">The body's blood-vessel "grow" signal</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-label">How It's Given</div>
+            <div class="fact-value">IV Infusion</div>
+            <div class="fact-sub">Every 2–3 weeks (30–90 min)</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-label">Milestone</div>
+            <div class="fact-value">First of Its Kind</div>
+            <div class="fact-sub">FDA-approved anti-angiogenic (2004)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: WHAT IT TREATS -->
+    <section id="problem" class="alt">
+      <div class="container">
+        <div class="split-2">
+          <div>
+            <div class="eyebrow">01 · What It Treats</div>
+            <h2>The 2-Millimeter Bottleneck.</h2>
+            <p class="lead">
+              Every living cell in your body needs oxygen and nutrients delivered by tiny blood vessels. Cancer cells are no different—they're hungry and fast-growing.
+            </p>
+            <p style="margin-top: 16px; color: var(--ink-muted);">
+              Without its own blood vessels, a solid tumor hits a hard physical wall at roughly <strong>1 to 2 millimeters</strong> wide (about the size of a sesame seed). To break past that limit, starving tumor cells release an emergency chemical flare called <strong>VEGF-A</strong>. Nearby blood vessels detect that signal and sprout fresh branches directly into the tumor—a process called <strong>angiogenesis</strong>.
+            </p>
+            <p style="margin-top: 16px; color: var(--ink-muted);">
+              Because many solid tumors rely on this exact supply-line trick, Bevacizumab is used across several major cancers—usually paired with chemotherapy or immunotherapy:
+            </p>
+            <div class="indication-tags" aria-label="Cancers treated with Bevacizumab">
+              <span class="tag">Colorectal Cancer</span>
+              <span class="tag">Lung Cancer (Non-Squamous NSCLC)</span>
+              <span class="tag">Brain Cancer (Glioblastoma)</span>
+              <span class="tag">Kidney Cancer (Renal Cell)</span>
+              <span class="tag">Cervical &amp; Ovarian Cancer</span>
+              <span class="tag">Liver Cancer (Hepatocellular)</span>
+            </div>
+          </div>
+
+          <div class="stage-card">
+            <div class="toggle-pills" role="tablist" aria-label="Tumor growth stage">
+              <button class="toggle-pill active" id="stageBtn1" onclick="setTumorStage(1)">Stage 1: Stalled (~1–2 mm)</button>
+              <button class="toggle-pill" id="stageBtn2" onclick="setTumorStage(2)">Stage 2: Angiogenic Switch</button>
+            </div>
+
+            <div class="diagram-box">
+              <svg id="tumorStageSvg" viewBox="0 0 460 220" width="100%" height="auto" role="img" aria-label="Diagram comparing a stalled tumor versus an angiogenic tumor">
+                <!-- Background tissue -->
+                <rect width="460" height="220" rx="12" fill="#FAF8F4"/>
+                <!-- Main Blood Vessel -->
+                <path d="M 380 0 C 370 70, 395 150, 378 220" stroke="#D93848" stroke-width="24" fill="none" stroke-linecap="round"/>
+                <path d="M 380 0 C 370 70, 395 150, 378 220" stroke="#F87171" stroke-width="6" fill="none" stroke-dasharray="10 14" opacity="0.6"/>
+
+                <!-- Sprouting vessels (hidden in stage 1) -->
+                <g id="svgSprouts" opacity="0" style="transition: opacity 0.5s ease;">
+                  <path d="M 374 86 C 320 82, 265 92, 196 105" stroke="#D93848" stroke-width="7" fill="none" stroke-linecap="round"/>
+                  <path d="M 379 138 C 310 145, 255 130, 198 122" stroke="#D93848" stroke-width="6" fill="none" stroke-linecap="round"/>
+                  <path d="M 290 92 C 260 65, 225 65, 185 82" stroke="#E11D48" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <path d="M 285 136 C 250 164, 215 162, 180 145" stroke="#E11D48" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </g>
+
+                <!-- VEGF Signals (hidden in stage 1) -->
+                <g id="svgVegf" opacity="0" style="transition: opacity 0.5s ease;">
+                  <circle cx="235" cy="70" r="5" fill="#E59A1A"/>
+                  <circle cx="270" cy="112" r="5" fill="#E59A1A"/>
+                  <circle cx="318" cy="72" r="5" fill="#E59A1A"/>
+                  <circle cx="330" cy="155" r="5" fill="#E59A1A"/>
+                  <circle cx="242" cy="152" r="5" fill="#E59A1A"/>
+                  <text x="248" y="42" fill="#B45309" font-family="JetBrains Mono" font-size="11" font-weight="600">VEGF-A "SOS" SIGNALS →</text>
+                </g>
+
+                <!-- Tumor Mass -->
+                <g id="svgTumor" style="transition: transform 0.5s ease; transform-origin: 120px 110px;">
+                  <circle cx="120" cy="110" r="26" fill="#991B1B" opacity="0.14"/>
+                  <circle cx="114" cy="106" r="14" fill="#B91C1C"/>
+                  <circle cx="128" cy="114" r="13" fill="#DC2626"/>
+                  <circle cx="116" cy="120" r="11" fill="#991B1B"/>
+                  <circle cx="126" cy="100" r="10" fill="#EF4444"/>
+                </g>
+
+                <!-- Labels -->
+                <text x="34" y="34" fill="#4B5563" font-family="JetBrains Mono" font-size="11" font-weight="600" id="svgSizeLabel">SIZE: ~1–2 MM (SESAME SEED)</text>
+                <text x="315" y="205" fill="#991B1B" font-family="JetBrains Mono" font-size="10.5" font-weight="600">HOST BLOOD VESSEL</text>
+              </svg>
+            </div>
+
+            <div id="stageCaption" style="font-size: 14.5px; color: var(--ink-muted);">
+              <strong style="color: var(--ink);">Oxygen limit reached:</strong> Without direct blood vessels, oxygen can only diffuse about 1–2 mm into tissue. The tumor stays tiny and dormant.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: WHAT IT IS & STRUCTURE -->
+    <section id="molecule">
+      <div class="container">
+        <div class="eyebrow">02 · Meet the Molecule</div>
+        <h2>Built Like a Precision Grappling Hook.</h2>
+        <p class="lead">
+          Unlike aspirin or antibiotics—which are tiny chemical compounds built in a flask—Bevacizumab is a massive, Y-shaped <strong>humanized monoclonal antibody (IgG1)</strong> grown inside living cells. Click any part of its blueprint below to see why its shape matters.
+        </p>
+
+        <div class="anatomy-grid">
+          <div class="anatomy-canvas">
+            <svg viewBox="0 0 420 340" width="100%" max-width="400" role="img" aria-label="Interactive structure of Bevacizumab Y-shaped monoclonal antibody">
+              <!-- Captured VEGF-A targets -->
+              <g class="ab-part" onclick="selectPart('vegf')">
+                <circle cx="96" cy="56" r="19" fill="#FEF3C7" stroke="#E59A1A" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <circle cx="96" cy="56" r="11" fill="#E59A1A"/>
+                <circle cx="324" cy="56" r="19" fill="#FEF3C7" stroke="#E59A1A" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <circle cx="324" cy="56" r="11" fill="#E59A1A"/>
+                <text x="96" y="26" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="600" fill="#B45309">VEGF-A TARGET</text>
+                <text x="324" y="26" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="600" fill="#B45309">VEGF-A TARGET</text>
+              </g>
+
+              <!-- Fab Variable Tips (~7% Mouse-derived CDRs) -->
+              <g id="part-fab" class="ab-part selected" onclick="selectPart('fab')">
+                <!-- Left tip -->
+                <path d="M 105 74 L 146 118" stroke="#0D9488" stroke-width="18" stroke-linecap="round"/>
+                <path d="M 86 92 L 128 136" stroke="#14B8A6" stroke-width="14" stroke-linecap="round"/>
+                <!-- Right tip -->
+                <path d="M 315 74 L 274 118" stroke="#0D9488" stroke-width="18" stroke-linecap="round"/>
+                <path d="M 334 92 L 292 136" stroke="#14B8A6" stroke-width="14" stroke-linecap="round"/>
+                <circle cx="115" cy="96" r="5" fill="#fff"/>
+                <circle cx="305" cy="96" r="5" fill="#fff"/>
+              </g>
+
+              <!-- Constant Fab Arms -->
+              <g id="part-arms" class="ab-part" onclick="selectPart('fc')">
+                <path d="M 146 118 L 194 170" stroke="#1E3A5F" stroke-width="18" stroke-linecap="round"/>
+                <path d="M 128 136 L 172 183" stroke="#334E73" stroke-width="14" stroke-linecap="round"/>
+                <path d="M 274 118 L 226 170" stroke="#1E3A5F" stroke-width="18" stroke-linecap="round"/>
+                <path d="M 292 136 L 248 183" stroke="#334E73" stroke-width="14" stroke-linecap="round"/>
+              </g>
+
+              <!-- Flexible Hinge -->
+              <g id="part-hinge" class="ab-part" onclick="selectPart('hinge')">
+                <rect x="184" y="168" width="52" height="24" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+                <line x1="194" y1="176" x2="226" y2="176" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <line x1="194" y1="184" x2="226" y2="184" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="4 3"/>
+              </g>
+
+              <!-- Fc Stem (~93% Human IgG1) -->
+              <g id="part-fc" class="ab-part" onclick="selectPart('fc')">
+                <path d="M 200 194 L 200 302" stroke="#1E3A5F" stroke-width="18" stroke-linecap="round"/>
+                <path d="M 220 194 L 220 302" stroke="#1E3A5F" stroke-width="18" stroke-linecap="round"/>
+              </g>
+
+              <!-- Callout Labels -->
+              <text x="20" y="128" font-family="JetBrains Mono" font-size="11" font-weight="600" fill="#0F766E">Fab TIPS (~7%)</text>
+              <text x="20" y="142" font-family="Plus Jakarta Sans" font-size="11" fill="#6B7280">The precision lock</text>
+
+              <text x="262" y="185" font-family="JetBrains Mono" font-size="11" font-weight="600" fill="#0369A1">← HINGE</text>
+
+              <text x="255" y="260" font-family="JetBrains Mono" font-size="11" font-weight="600" fill="#1E3A5F">Fc STEM (~93% HUMAN)</text>
+              <text x="255" y="275" font-family="Plus Jakarta Sans" font-size="11" fill="#6B7280">Camouflage &amp; 20-day stay</text>
+            </svg>
+            <p style="font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); margin-top: 8px;">
+              CLICK ANY REGION OF THE ANTIBODY TO INSPECT
+            </p>
+          </div>
+
+          <div class="inspector-card">
+            <div>
+              <div class="part-tabs" role="tablist">
+                <button class="part-tab active" data-part="fab" onclick="selectPart('fab')">Fab Binding Tips</button>
+                <button class="part-tab" data-part="hinge" onclick="selectPart('hinge')">Flexible Hinge</button>
+                <button class="part-tab" data-part="fc" onclick="selectPart('fc')">Human IgG1 Stem</button>
+                <button class="part-tab" data-part="vegf" onclick="selectPart('vegf')">VEGF-A Target</button>
+              </div>
+              <h3 id="inspectorTitle">Fab Binding Tips — The Precision Grappling Hooks</h3>
+              <p id="inspectorBody" style="margin-top: 10px; color: var(--ink-muted); font-size: 15px;">
+                At the very ends of both Y-shaped arms sit custom-sculpted pockets shaped like a 3D puzzle match for one protein alone: human VEGF-A. Each antibody can latch onto two VEGF-A signals at once, holding them tight so they can't reach blood vessels.
+              </p>
+              <div class="plain-box" id="inspectorAnalogy">
+                <strong>Everyday Analogy:</strong> Think of these tips as custom-molded goalkeeper gloves that only stick to one specific kind of ball—ignoring every other protein floating by.
+              </div>
+            </div>
+            <div class="science-note" id="inspectorScience">
+              <strong>Science Detail:</strong> These antigen-binding loops (CDRs) are the ~7% originally derived from a mouse antibody raised against human VEGF-A, then grafted onto a human scaffold.
+            </div>
+          </div>
+        </div>
+
+        <!-- Size Comparison -->
+        <div class="scale-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;">
+            <div>
+              <h3 style="margin-bottom: 4px;">Just How Big Is It?</h3>
+              <p style="font-size: 14.5px; color: var(--ink-muted);">
+                Comparing molecular weight (in Daltons) shows why biologic drugs behave so differently from everyday pills.
+              </p>
+            </div>
+            <span style="font-family: var(--mono); font-size: 12px; color: var(--teal-dark); font-weight: 600;">
+              ~825× HEAVIER THAN ASPIRIN
+            </span>
+          </div>
+
+          <div class="scale-bars">
+            <div class="scale-row">
+              <div><strong>Aspirin</strong><br><span style="font-size: 12.5px; color: var(--ink-soft);">Small-molecule pill</span></div>
+              <div class="scale-track"><div class="scale-fill" style="width: 1.2%; background: #94A3B8;"></div></div>
+              <div style="font-family: var(--mono); font-size: 13px; text-align: right;"><strong>180 Da</strong> · Bicycle</div>
+            </div>
+            <div class="scale-row">
+              <div><strong>Insulin</strong><br><span style="font-size: 12.5px; color: var(--ink-soft);">Peptide hormone</span></div>
+              <div class="scale-track"><div class="scale-fill" style="width: 6%; background: var(--amber);"></div></div>
+              <div style="font-family: var(--mono); font-size: 13px; text-align: right;"><strong>5,800 Da</strong> · Car</div>
+            </div>
+            <div class="scale-row">
+              <div><strong>Bevacizumab</strong><br><span style="font-size: 12.5px; color: var(--ink-soft);">Monoclonal antibody</span></div>
+              <div class="scale-track"><div class="scale-fill" style="width: 100%; background: linear-gradient(90deg, var(--teal), #0284C7);"></div></div>
+              <div style="font-family: var(--mono); font-size: 13px; text-align: right;"><strong>149,000 Da</strong> · Jet</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: INTERACTIVE MECHANISM OF ACTION LAB -->
+    <section id="simulator" class="simulator-section">
+      <div class="container">
+        <div class="eyebrow">03 · Mechanism of Action — Interactive Lab</div>
+        <h2>Watch the Blockade Happen in Real Time.</h2>
+        <p class="lead">
+          Step through how a tumor hijacks a nearby blood vessel—then deploy Bevacizumab to intercept the VEGF-A signals before they dock on endothelial receptors.
+        </p>
+
+        <div class="sim-shell">
+          <div class="sim-topbar">
+            <div class="sim-steps" role="tablist" aria-label="Mechanism of Action steps">
+              <button class="sim-step-btn" id="stepBtn1" onclick="setSimStep(1)">1. Tumor Sends SOS</button>
+              <button class="sim-step-btn active" id="stepBtn2" onclick="setSimStep(2)">2. Blood Vessels Sprout</button>
+              <button class="sim-step-btn" id="stepBtn3" onclick="setSimStep(3)">3. Deploy Bevacizumab</button>
+            </div>
+            <div class="status-badge status-danger" id="simStatusBadge">
+              <span style="width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block;"></span>
+              <span id="simStatusText">ANGIOGENESIS ACTIVE</span>
+            </div>
+          </div>
+
+          <div class="sim-main">
+            <div class="sim-canvas-wrap">
+              <canvas id="moaCanvas" aria-label="Interactive simulation of VEGF-A signaling, blood vessel angiogenesis, and Bevacizumab blockade"></canvas>
+            </div>
+
+            <div class="sim-sidebar">
+              <div class="sim-narrative">
+                <h3 id="simTitle">Step 2: Supply Lines Grow</h3>
+                <p id="simDesc">
+                  Golden <strong>VEGF-A</strong> proteins drift across tissue and snap into <strong>VEGFR-2 receptors</strong> lining the blood vessel wall. That handshake triggers endothelial cells to divide and sprout chaotic, leaky new vessels directly toward the tumor.
+                </p>
+              </div>
+
+              <div class="control-box">
+                <label for="doseSlider">
+                  <span>Bevacizumab Concentration</span>
+                  <span id="doseReadout" style="font-family: var(--mono); color: #5EEAD4;">0%</span>
+                </label>
+                <input type="range" id="doseSlider" class="dose-slider" min="0" max="100" value="0" />
+                <button class="deploy-btn" id="deployToggleBtn" onclick="toggleDeploy()">
+                  Deploy Bevacizumab Antibodies
+                </button>
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric">
+                  <div class="metric-label">VEGF-A Captured</div>
+                  <div class="metric-val" id="metricCaptured" style="color: #5EEAD4;">0%</div>
+                </div>
+                <div class="metric">
+                  <div class="metric-label">Vessel Growth</div>
+                  <div class="metric-val" id="metricGrowth" style="color: #FDA4AF;">High</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-legend">
+            <span><i class="swatch" style="background:#DC2626;"></i>Hypoxic Tumor Cells</span>
+            <span><i class="swatch" style="background:#FBBF24;"></i>Free VEGF-A Signal</span>
+            <span><i class="swatch" style="background:#38BDF8;"></i>VEGFR-2 Receptor (Vessel Wall)</span>
+            <span><i class="swatch" style="background:#2DD4BF;"></i>Bevacizumab (Y-Antibody)</span>
+            <span><i class="swatch" style="background:#94A3B8; border:1px solid #2DD4BF;"></i>Neutralized Complex</span>
+          </div>
+        </div>
+
+        <div class="nuance-banner">
+          <div style="font-size: 20px; line-height: 1;">💡</div>
+          <p>
+            <strong>The "Vessel Normalization" Bonus:</strong> Blocking VEGF-A doesn't just stop *new* vessels from growing—it also prunes fragile, leaky abnormal tumor vessels. Paradoxically, this temporarily stabilizes the remaining blood flow and lowers pressure inside the tumor, making it easier for partner chemotherapy drugs to penetrate deep inside.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: HOW IT IS TAKEN -->
+    <section id="delivery">
+      <div class="container">
+        <div class="eyebrow">04 · How It Is Taken</div>
+        <h2>Why You Can't Swallow a Monoclonal Antibody.</h2>
+        <p class="lead">
+          Remember that jumbo-jet size comparison? Because Bevacizumab is a delicate 3D protein made of over 1,300 amino acids, taking it as a tablet simply wouldn't work.
+        </p>
+
+        <div class="delivery-grid">
+          <div class="delivery-card">
+            <span class="badge-pill badge-no">WHY NOT A PILL?</span>
+            <h3>Your Stomach Treats Proteins Like Lunch</h3>
+            <p style="margin-top: 10px; color: var(--ink-muted); font-size: 15px;">
+              Stomach acid and digestive enzymes are designed to shred complex proteins into tiny amino-acid scraps. Even if an antibody survived the stomach, it is far too large to squeeze intact through the intestinal wall into your bloodstream.
+            </p>
+          </div>
+
+          <div class="delivery-card highlight">
+            <span class="badge-pill badge-yes">HOW IT'S GIVEN · IV INFUSION</span>
+            <h3>Direct Delivery Into the Bloodstream</h3>
+            <p style="margin-top: 10px; color: var(--ink-muted); font-size: 15px;">
+              Bevacizumab is diluted in saline and given as a slow <strong>intravenous (IV) infusion</strong> in a clinic. Going straight into a vein preserves its exact Y-shape—and thanks to its human Fc stem, the body protects it so it circulates for weeks.
+            </p>
+          </div>
+        </div>
+
+        <div class="cycle-timeline">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:12px;">
+            <h3>What a Typical Infusion Schedule Looks Like</h3>
+            <span style="font-family: var(--mono); font-size: 12px; color: var(--teal-dark); font-weight: 600;">MEAN HALF-LIFE: ~20 DAYS IN BLOOD</span>
+          </div>
+          <div class="cycle-steps">
+            <div class="cycle-step">
+              <div class="cycle-time">90 min</div>
+              <strong>First Infusion</strong>
+              <p style="font-size: 14px; color: var(--ink-muted); margin-top: 6px;">
+                Given slowly the very first time so nurses can monitor for any infusion-related reactions.
+              </p>
+            </div>
+            <div class="cycle-step">
+              <div class="cycle-time">60 → 30 min</div>
+              <strong>Follow-Up Visits</strong>
+              <p style="font-size: 14px; color: var(--ink-muted); margin-top: 6px;">
+                If the first dose goes smoothly, the second is shortened to 60 minutes, and subsequent infusions often take just 30 minutes.
+              </p>
+            </div>
+            <div class="cycle-step">
+              <div class="cycle-time">Every 2–3 wks</div>
+              <strong>Long-Lasting Shield</strong>
+              <p style="font-size: 14px; color: var(--ink-muted); margin-top: 6px;">
+                Because human IgG1 antibodies naturally recycle in the body, one infusion keeps blocking VEGF-A for weeks—no daily dosing needed.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: ADDITIONAL INSIGHTS -->
+    <section id="insights" class="alt">
+      <div class="container">
+        <div class="eyebrow">05 · Beyond the Basics</div>
+        <h2>Two Stories That Make Bevacizumab Unique.</h2>
+        <p class="lead">
+          Understanding how this molecule came to exist—and how it plays a totally different role from traditional chemotherapy—explains why it reshaped modern oncology.
+        </p>
+
+        <!-- Insight 1: Discovery Timeline -->
+        <div class="timeline-wrap">
+          <div style="margin-bottom: 18px;">
+            <span style="font-family: var(--mono); font-size: 11px; color: var(--teal-dark); font-weight: 600; letter-spacing: 0.08em;">INSIGHT 1 · THE 33-YEAR UNDERDOG STORY</span>
+            <h3 style="margin-top: 4px;">From "Crazy Hypothesis" to First-in-Class Medicine</h3>
+          </div>
+
+          <div class="timeline-years" role="tablist">
+            <button class="year-btn active" onclick="selectYear(0)">
+              <span class="yr">1971</span>
+              <span class="yr-title">A Skeptical Crowd</span>
+            </button>
+            <button class="year-btn" onclick="selectYear(1)">
+              <span class="yr">1989</span>
+              <span class="yr-title">Finding the Signal</span>
+            </button>
+            <button class="year-btn" onclick="selectYear(2)">
+              <span class="yr">1997</span>
+              <span class="yr-title">"Humanizing" the Hook</span>
+            </button>
+            <button class="year-btn" onclick="selectYear(3)">
+              <span class="yr">2004</span>
+              <span class="yr-title">FDA Approval</span>
+            </button>
+          </div>
+
+          <div class="timeline-detail">
+            <h3 id="yrHeading">1971 — Dr. Judah Folkman Proposes Starving Tumors</h3>
+            <p id="yrBody" style="color: var(--ink-muted); font-size: 15px;">
+              Surgeon Judah Folkman published a bold idea in the <em>New England Journal of Medicine</em>: tumors depend on recruiting new blood vessels to grow, so blocking blood-vessel growth could stop cancer. For years, many scientists dismissed the concept—until the chemical trigger itself was finally discovered.
+            </p>
+          </div>
+        </div>
+
+        <!-- Insight 2: Chemo vs Bevacizumab -->
+        <div style="margin-top: 44px;">
+          <span style="font-family: var(--mono); font-size: 11px; color: var(--teal-dark); font-weight: 600; letter-spacing: 0.08em;">INSIGHT 2 · HOW IT DIFFERS FROM TRADITIONAL TREATMENT</span>
+          <h3 style="margin-top: 4px; font-size: 1.6rem;">Supply-Line Blockade vs. Direct Attack</h3>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card chemo">
+            <span class="badge-pill" style="background: var(--amber-light); color: #92400E;">TRADITIONAL CHEMOTHERAPY</span>
+            <h3>Attacks Fast-Dividing Cells Directly</h3>
+            <ul class="compare-list">
+              <li><strong>Mechanism:</strong> Damages DNA or cell-division machinery inside rapidly multiplying cells.</li>
+              <li><strong>Target:</strong> Broad—hits tumor cells, but also affects healthy fast-dividing cells (hair follicles, gut lining, bone marrow).</li>
+              <li><strong>Metaphor:</strong> A direct strike on the enemy factory floor.</li>
+            </ul>
+          </div>
+
+          <div class="compare-card" style="border-color: var(--teal);">
+            <span class="badge-pill badge-yes">BEVACIZUMAB (ANTI-ANGIOGENIC)</span>
+            <h3>Targets the Tumor's Ecosystem</h3>
+            <ul class="compare-list">
+              <li><strong>Mechanism:</strong> Captures circulating VEGF-A in the surrounding tissue rather than directly poisoning cancer cells.</li>
+              <li><strong>Target:</strong> Precision—focuses on the blood-vessel growth signal (different side-effect profile, such as elevated blood pressure or slower wound healing).</li>
+              <li><strong>Metaphor:</strong> Cutting the roads and power lines feeding the factory—often paired <em>with</em> chemotherapy for a one-two punch.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Bevacizumab — Interactive Molecule Explainer</strong>
+        <p style="margin-top: 8px; max-width: 56ch;">
+          Designed for non-science audiences to make targeted biologic therapy intuitive without sacrificing scientific accuracy. This page is for educational purposes only and is not medical advice.
+        </p>
+      </div>
+      <div>
+        <strong>Scientific Sources</strong>
+        <p style="margin-top: 8px; line-height: 1.7;">
+          FDA Prescribing Information (Avastin® / Bevacizumab) · Folkman J., <em>N Engl J Med</em> (1971) · Ferrara N. et al., <em>Nature Reviews Drug Discovery</em> (2004) · Jain R.K., Vascular Normalization Hypothesis.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       1. SCROLL PROGRESS BAR
+       ============================================================ */
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (maxScroll > 0 ? (scrolled / maxScroll) * 100 : 0) + '%';
+    }, { passive: true });
+
+    /* ============================================================
+       2. HERO LIVE MOLECULAR CAPTURE CANVAS
+       ============================================================ */
+    (function initHeroCanvas() {
+      const canvas = document.getElementById('heroCanvas');
+      const ctx = canvas.getContext('2d');
+      let W, H, dpr = window.devicePixelRatio || 1;
+      const mouse = { x: -999, y: -999 };
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        W = rect.width; H = rect.height;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      canvas.addEventListener('mousemove', e => {
+        const r = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - r.left;
+        mouse.y = e.clientY - r.top;
+      });
+      canvas.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+
+      const vegfs = Array.from({ length: 16 }, () => ({
+        x: Math.random() * 420, y: Math.random() * 300,
+        vx: (Math.random() - 0.5) * 0.7, vy: (Math.random() - 0.5) * 0.7,
+        r: 5 + Math.random() * 2, caught: false
+      }));
+
+      const antibodies = Array.from({ length: 5 }, (_, i) => ({
+        x: 70 + i * 75, y: 90 + (i % 2) * 120,
+        vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
+        angle: Math.random() * Math.PI * 2,
+        va: (Math.random() - 0.5) * 0.008
+      }));
+
+      function drawYAntibody(x, y, angle, scale = 1) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.scale(scale, scale);
+        ctx.lineCap = 'round';
+        // Glow
+        ctx.shadowColor = 'rgba(45, 212, 191, 0.55)';
+        ctx.shadowBlur = 12;
+        // Stem
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.moveTo(0, 18); ctx.lineTo(0, 0); ctx.stroke();
+        // Arms
+        ctx.strokeStyle = '#2DD4BF';
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(-14, -15);
+        ctx.moveTo(0, 0); ctx.lineTo(14, -15);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, W, H);
+        // Soft grid dots
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.12)';
+        for (let gx = 20; gx < W; gx += 32) {
+          for (let gy = 20; gy < H; gy += 32) {
+            ctx.fillRect(gx, gy, 1.5, 1.5);
+          }
+        }
+
+        antibodies.forEach(ab => {
+          ab.x += ab.vx; ab.y += ab.vy; ab.angle += ab.va;
+          if (ab.x < 30 || ab.x > W - 30) ab.vx *= -1;
+          if (ab.y < 30 || ab.y > H - 30) ab.vy *= -1;
+          // Gentle mouse attraction
+          const dx = mouse.x - ab.x, dy = mouse.y - ab.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 140 && dist > 10) {
+            ab.x += (dx / dist) * 0.6;
+            ab.y += (dy / dist) * 0.6;
+          }
+          drawYAntibody(ab.x, ab.y, ab.angle, 1.05);
+        });
+
+        vegfs.forEach(v => {
+          v.x += v.vx; v.y += v.vy;
+          if (v.x < 12 || v.x > W - 12) v.vx *= -1;
+          if (v.y < 12 || v.y > H - 12) v.vy *= -1;
+
+          // Check proximity to antibody tips
+          let tetheredTo = null;
+          for (const ab of antibodies) {
+            const d = Math.hypot(ab.x - v.x, ab.y - v.y);
+            if (d < 34) { tetheredTo = ab; break; }
+          }
+
+          if (tetheredTo) {
+            ctx.beginPath();
+            ctx.moveTo(v.x, v.y);
+            ctx.lineTo(tetheredTo.x, tetheredTo.y);
+            ctx.strokeStyle = 'rgba(45, 212, 191, 0.45)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([3, 3]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(v.x, v.y, v.r, 0, Math.PI * 2);
+          ctx.fillStyle = tetheredTo ? '#5EEAD4' : '#FBBF24';
+          ctx.shadowColor = tetheredTo ? '#2DD4BF' : '#F59E0B';
+          ctx.shadowBlur = 12;
+          ctx.fill();
+          ctx.restore();
+        });
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    /* ============================================================
+       3. CHAPTER 1: TUMOR STAGE TOGGLE
+       ============================================================ */
+    function setTumorStage(stage) {
+      document.getElementById('stageBtn1').classList.toggle('active', stage === 1);
+      document.getElementById('stageBtn2').classList.toggle('active', stage === 2);
+      const sprouts = document.getElementById('svgSprouts');
+      const vegf = document.getElementById('svgVegf');
+      const tumor = document.getElementById('svgTumor');
+      const label = document.getElementById('svgSizeLabel');
+      const caption = document.getElementById('stageCaption');
+
+      if (stage === 1) {
+        sprouts.style.opacity = '0';
+        vegf.style.opacity = '0';
+        tumor.style.transform = 'scale(1)';
+        label.textContent = 'SIZE: ~1–2 MM (SESAME SEED)';
+        caption.innerHTML = '<strong style="color: var(--ink);">Oxygen limit reached:</strong> Without direct blood vessels, oxygen can only diffuse about 1–2 mm into tissue. The tumor stays tiny and dormant.';
+      } else {
+        sprouts.style.opacity = '1';
+        vegf.style.opacity = '1';
+        tumor.style.transform = 'scale(1.55)';
+        label.textContent = 'ANGIOGENESIS TRIGGERED → RAPID GROWTH';
+        caption.innerHTML = '<strong style="color: var(--crimson);">Supply lines established:</strong> Starving tumor cells flood the area with <strong>VEGF-A</strong>, coaxing nearby vessels to branch inward—fueling growth and potential spread.';
+      }
+    }
+
+    /* ============================================================
+       4. CHAPTER 2: ANTIBODY ANATOMY INSPECTOR
+       ============================================================ */
+    const anatomyData = {
+      fab: {
+        title: 'Fab Binding Tips — The Precision Grappling Hooks',
+        body: 'At the very ends of both Y-shaped arms sit custom-sculpted pockets shaped like a 3D puzzle match for one protein alone: human VEGF-A. Each antibody can latch onto two VEGF-A signals at once, holding them tight so they can’t reach blood vessels.',
+        analogy: '<strong>Everyday Analogy:</strong> Custom-molded goalkeeper gloves that only stick to one specific kind of ball—ignoring every other protein floating by.',
+        science: '<strong>Science Detail:</strong> These antigen-binding loops (CDRs) make up the ~7% originally derived from a mouse antibody raised against human VEGF-A, grafted onto a human scaffold.'
+      },
+      hinge: {
+        title: 'Flexible Hinge — Swiveling to Catch Moving Targets',
+        body: 'The center joint connects the two grabbing arms to the stem with flexible chemical bridges. That flexibility lets the arms pivot and widen so Bevacizumab can grab circulating VEGF-A proteins from different angles.',
+        analogy: '<strong>Everyday Analogy:</strong> Like the shoulder joints on an articulated robotic arm, giving both hands freedom to reach and lock onto targets.',
+        science: '<strong>Science Detail:</strong> Stabilized by inter-chain disulfide bonds between the two heavy chains of the IgG1 antibody.'
+      },
+      fc: {
+        title: 'Human IgG1 Stem — Camouflage & 20-Day Staying Power',
+        body: 'Roughly 93% of Bevacizumab is identical to a natural human antibody. That human backbone prevents the patient’s immune system from rejecting it as foreign—and plugs into natural cellular recycling pathways that keep it circulating for weeks.',
+        analogy: '<strong>Everyday Analogy:</strong> Wearing the home team’s exact uniform so security waves you right through and lets you stay on the field.',
+        science: '<strong>Science Detail:</strong> FcRn receptor recycling protects human IgG1 antibodies from breakdown, yielding Bevacizumab’s ~20-day average half-life.'
+      },
+      vegf: {
+        title: 'VEGF-A — The Blood-Vessel "SOS" Signal',
+        body: 'Normally, VEGF-A helps your body heal wounds and build healthy vessels. Tumors hijack this normal biological tool, pumping out excess VEGF-A to summon private blood vessels. Bevacizumab neutralizes VEGF-A in open space before it can deliver its message.',
+        analogy: '<strong>Everyday Analogy:</strong> Intercepting an urgent text message mid-air so the construction crew never gets the address.',
+        science: '<strong>Science Detail:</strong> By sterically blocking VEGF-A, Bevacizumab prevents binding to VEGFR-1 (Flt-1) and VEGFR-2 (KDR) receptors on vascular endothelial cells.'
+      }
+    };
+
+    function selectPart(key) {
+      const data = anatomyData[key];
+      document.getElementById('inspectorTitle').textContent = data.title;
+      document.getElementById('inspectorBody').textContent = data.body;
+      document.getElementById('inspectorAnalogy').innerHTML = data.analogy;
+      document.getElementById('inspectorScience').innerHTML = data.science;
+
+      document.querySelectorAll('.part-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.part === key);
+      });
+      document.querySelectorAll('.ab-part').forEach(el => el.classList.remove('selected'));
+      const svgEl = document.getElementById('part-' + key);
+      if (svgEl) svgEl.classList.add('selected');
+    }
+
+    /* ============================================================
+       5. CHAPTER 3: INTERACTIVE MOA CANVAS SIMULATOR
+       ============================================================ */
+    const simState = {
+      step: 2,
+      dose: 0, // 0 to 100
+      sproutProgress: 0.78, // 0 to 1
+      particles: [],
+      antibodies: []
+    };
+
+    const stepCopy = {
+      1: {
+        title: 'Step 1: The Tumor Sends an SOS',
+        desc: 'Low on oxygen, tumor cells on the left pump out golden VEGF-A signaling proteins. They drift across the tissue space toward a healthy blood vessel on the right.'
+      },
+      2: {
+        title: 'Step 2: Supply Lines Grow',
+        desc: 'Golden VEGF-A proteins snap into blue VEGFR-2 receptors lining the blood vessel wall. That handshake triggers chaotic new blood vessels to sprout toward the tumor, fueling its growth.'
+      },
+      3: {
+        title: 'Step 3: Bevacizumab Intercepts the Signal',
+        desc: 'Teal Y-shaped Bevacizumab antibodies flood the tissue and lock onto VEGF-A mid-air. With receptors left empty, new vessel sprouting shuts down and abnormal vessels begin to recede.'
+      }
+    };
+
+    function syncSimUI() {
+      const slider = document.getElementById('doseSlider');
+      slider.value = simState.dose;
+      document.getElementById('doseReadout').textContent = simState.dose + '%';
+
+      const deployBtn = document.getElementById('deployToggleBtn');
+      if (simState.dose >= 60) {
+        deployBtn.textContent = 'Remove Bevacizumab (Reset)';
+        deployBtn.classList.add('active-clear');
+      } else {
+        deployBtn.textContent = 'Deploy Bevacizumab Antibodies';
+        deployBtn.classList.remove('active-clear');
+      }
+
+      document.getElementById('stepBtn1').classList.toggle('active', simState.step === 1);
+      document.getElementById('stepBtn2').classList.toggle('active', simState.step === 2);
+      document.getElementById('stepBtn3').classList.toggle('active', simState.step === 3);
+
+      document.getElementById('simTitle').textContent = stepCopy[simState.step].title;
+      document.getElementById('simDesc').textContent = stepCopy[simState.step].desc;
+
+      const badge = document.getElementById('simStatusBadge');
+      const statusText = document.getElementById('simStatusText');
+      if (simState.dose >= 50) {
+        badge.className = 'status-badge status-safe';
+        statusText.textContent = 'SUPPLY LINES BLOCKED';
+      } else if (simState.step === 1) {
+        badge.className = 'status-badge status-danger';
+        statusText.textContent = 'VEGF-A SIGNALING';
+      } else {
+        badge.className = 'status-badge status-danger';
+        statusText.textContent = 'ANGIOGENESIS ACTIVE';
+      }
+    }
+
+    function setSimStep(step) {
+      simState.step = step;
+      if (step === 1) { simState.dose = 0; simState.sproutProgress = 0.08; }
+      if (step === 2) { simState.dose = 0; simState.sproutProgress = 0.85; }
+      if (step === 3) { simState.dose = 90; }
+      syncSimUI();
+    }
+
+    function toggleDeploy() {
+      if (simState.dose >= 60) {
+        setSimStep(2);
+      } else {
+        setSimStep(3);
+      }
+    }
+
+    document.getElementById('doseSlider').addEventListener('input', (e) => {
+      simState.dose = Number(e.target.value);
+      simState.step = simState.dose >= 40 ? 3 : 2;
+      syncSimUI();
+    });
+
+    (function initMoaCanvas() {
+      const canvas = document.getElementById('moaCanvas');
+      const ctx = canvas.getContext('2d');
+      let W, H, dpr = window.devicePixelRatio || 1;
+      let t = 0;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        W = rect.width; H = rect.height;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Seed VEGF particles
+      for (let i = 0; i < 34; i++) {
+        simState.particles.push(spawnVegf(Math.random()));
+      }
+      function spawnVegf(initialFrac = 0) {
+        return {
+          x: 90 + initialFrac * (W ? W - 210 : 400),
+          y: 110 + Math.random() * 240,
+          vx: 0.75 + Math.random() * 0.75,
+          vy: (Math.random() - 0.5) * 0.45,
+          captured: false,
+          captureAlpha: 0,
+          dockedTimer: 0
+        };
+      }
+
+      // Seed Antibody pool (up to 22 active based on dose)
+      for (let i = 0; i < 22; i++) {
+        simState.antibodies.push({
+          x: 200 + Math.random() * 340,
+          y: 55 + Math.random() * 350,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: (Math.random() - 0.5) * 0.9,
+          angle: Math.random() * Math.PI * 2,
+          va: (Math.random() - 0.5) * 0.02
+        });
+      }
+
+      function drawVesselSprout(startX, startY, endX, endY, ctrlY, progress, width) {
+        if (progress <= 0.02) return;
+        const steps = 28;
+        ctx.save();
+        ctx.beginPath();
+        for (let i = 0; i <= steps * progress; i++) {
+          const u = i / steps;
+          const inv = 1 - u;
+          const px = inv * inv * startX + 2 * inv * u * ((startX + endX) / 2) + u * u * endX;
+          const py = inv * inv * startY + 2 * inv * u * ctrlY + u * u * endY;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = 'rgba(225, 29, 72, 0.85)';
+        ctx.lineWidth = width;
+        ctx.lineCap = 'round';
+        ctx.shadowColor = 'rgba(225, 29, 72, 0.45)';
+        ctx.shadowBlur = 10;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawAntibody(x, y, angle) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.lineCap = 'round';
+        ctx.shadowColor = 'rgba(45, 212, 191, 0.5)';
+        ctx.shadowBlur = 8;
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(0, 11); ctx.lineTo(0, 0); ctx.stroke();
+        ctx.strokeStyle = '#2DD4BF';
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(-9, -10);
+        ctx.moveTo(0, 0); ctx.lineTo(9, -10);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function frame() {
+        t += 0.016;
+        ctx.clearRect(0, 0, W, H);
+
+        const vesselX = W - 76;
+        const tumorX = 72;
+        const activeAbCount = Math.round((simState.dose / 100) * simState.antibodies.length);
+
+        // Target sprout level depends on step & dose
+        const targetSprout = simState.step === 1
+          ? 0.06
+          : Math.max(0.05, 0.94 * (1 - simState.dose / 105));
+        simState.sproutProgress += (targetSprout - simState.sproutProgress) * 0.025;
+
+        // Subtle tissue zone labels
+        ctx.font = '600 10.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
+        ctx.fillText('TUMOR MICROENVIRONMENT', 24, 28);
+        ctx.fillText('NEARBY BLOOD VESSEL', Math.max(W - 190, 200), 28);
+
+        // Draw sprouting capillaries growing from vessel toward tumor
+        drawVesselSprout(vesselX - 10, H * 0.34, tumorX + 52, H * 0.42, H * 0.28, simState.sproutProgress, 6);
+        drawVesselSprout(vesselX - 10, H * 0.54, tumorX + 58, H * 0.52, H * 0.58, simState.sproutProgress * 0.92, 5.5);
+        drawVesselSprout(vesselX - 10, H * 0.72, tumorX + 46, H * 0.64, H * 0.78, simState.sproutProgress * 0.85, 4.5);
+
+        // Draw Host Blood Vessel on the right
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(vesselX, -10);
+        ctx.bezierCurveTo(vesselX - 12, H * 0.35, vesselX + 12, H * 0.65, vesselX, H + 10);
+        ctx.strokeStyle = '#991B1B';
+        ctx.lineWidth = 44;
+        ctx.stroke();
+        ctx.strokeStyle = '#DC2626';
+        ctx.lineWidth = 30;
+        ctx.stroke();
+
+        // Flowing blood cells inside vessel
+        for (let i = 0; i < 8; i++) {
+          const by = ((i * 70 + t * 55) % (H + 40)) - 20;
+          ctx.beginPath();
+          ctx.ellipse(vesselX + Math.sin(by * 0.03) * 5, by, 5, 9, 0, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(254, 202, 202, 0.32)';
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Draw VEGFR-2 Receptors on left wall of vessel
+        const receptors = [0.24, 0.36, 0.48, 0.60, 0.72, 0.84].map(f => ({ x: vesselX - 24, y: H * f }));
+        receptors.forEach(r => {
+          ctx.save();
+          ctx.strokeStyle = simState.dose < 50 && simState.step !== 1 ? '#38BDF8' : '#64748B';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(r.x + 8, r.y);
+          ctx.lineTo(r.x, r.y);
+          ctx.arc(r.x - 5, r.y, 5, -Math.PI * 0.45, Math.PI * 0.45, true);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Draw Tumor Mass on the left (size subtly responds to sproutProgress)
+        const tumorScale = 0.88 + simState.sproutProgress * 0.25;
+        ctx.save();
+        ctx.translate(tumorX, H * 0.52);
+        ctx.scale(tumorScale, tumorScale);
+        const blobs = [
+          { x: -16, y: -32, r: 30, c: '#7F1D1D' },
+          { x: 14, y: -22, r: 28, c: '#991B1B' },
+          { x: -24, y: 8, r: 34, c: '#991B1B' },
+          { x: 16, y: 20, r: 30, c: '#B91C1C' },
+          { x: -4, y: 40, r: 26, c: '#7F1D1D' },
+          { x: 0, y: 0, r: 32, c: '#DC2626' }
+        ];
+        blobs.forEach(b => {
+          ctx.beginPath();
+          ctx.arc(b.x + Math.sin(t * 1.4 + b.y) * 1.5, b.y, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = b.c;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(254, 202, 202, 0.16)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+        ctx.fillStyle = '#FEE2E2';
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('TUMOR', 0, 4);
+        ctx.restore();
+
+        // Update & draw active antibodies
+        const minAbX = tumorX + 75;
+        const maxAbX = vesselX - 48;
+        for (let i = 0; i < activeAbCount; i++) {
+          const ab = simState.antibodies[i];
+          ab.x += ab.vx; ab.y += ab.vy; ab.angle += ab.va;
+          if (ab.x < minAbX) { ab.x = minAbX; ab.vx = Math.abs(ab.vx); }
+          if (ab.x > maxAbX) { ab.x = maxAbX; ab.vx = -Math.abs(ab.vx); }
+          if (ab.y < 52 || ab.y > H - 45) ab.vy *= -1;
+          drawAntibody(ab.x, ab.y, ab.angle);
+        }
+
+        // Update & draw VEGF-A particles
+        let capturedCount = 0;
+        simState.particles.forEach(p => {
+          if (!p.captured) {
+            p.x += p.vx;
+            p.y += p.vy + Math.sin(t * 2 + p.x * 0.02) * 0.25;
+            if (p.y < 52 || p.y > H - 42) p.vy *= -1;
+
+            // Check interception by active Bevacizumab
+            for (let i = 0; i < activeAbCount; i++) {
+              const ab = simState.antibodies[i];
+              if (Math.hypot(ab.x - p.x, ab.y - p.y) < 30) {
+                p.captured = true;
+                p.captureAlpha = 1;
+                break;
+              }
+            }
+
+            // Reached vessel wall?
+            if (p.x >= vesselX - 28) {
+              // Flash receptor dock then respawn at tumor
+              ctx.save();
+              ctx.beginPath();
+              ctx.arc(vesselX - 26, p.y, 12, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(251, 191, 36, 0.35)';
+              ctx.fill();
+              ctx.restore();
+              Object.assign(p, spawnVegf(0));
+            }
+          } else {
+            capturedCount++;
+            p.x += 0.15;
+            p.y -= 0.25;
+            p.captureAlpha -= 0.012;
+            if (p.captureAlpha <= 0) {
+              Object.assign(p, spawnVegf(0));
+            }
+          }
+
+          // Render VEGF particle
+          ctx.save();
+          if (p.captured) {
+            ctx.globalAlpha = Math.max(0.15, p.captureAlpha);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 8.5, 0, Math.PI * 2);
+            ctx.strokeStyle = '#2DD4BF';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#94A3B8';
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 4.6, 0, Math.PI * 2);
+            ctx.fillStyle = '#FBBF24';
+            ctx.shadowColor = '#F59E0B';
+            ctx.shadowBlur = 10;
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+
+        // Live telemetry readout (smoothed)
+        const capturePct = simState.dose === 0 ? 0 : Math.min(98, Math.round(simState.dose * 0.94 + (capturedCount / simState.particles.length) * 10));
+        document.getElementById('metricCaptured').textContent = capturePct + '%';
+
+        const growthEl = document.getElementById('metricGrowth');
+        if (simState.sproutProgress < 0.22) {
+          growthEl.textContent = 'Blocked';
+          growthEl.style.color = '#5EEAD4';
+        } else if (simState.sproutProgress < 0.55) {
+          growthEl.textContent = 'Slowing';
+          growthEl.style.color = '#FBBF24';
+        } else {
+          growthEl.textContent = 'High';
+          growthEl.style.color = '#FDA4AF';
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      syncSimUI();
+      frame();
+    })();
+
+    /* ============================================================
+       6. CHAPTER 5: HISTORY TIMELINE
+       ============================================================ */
+    const timelineItems = [
+      {
+        heading: '1971 — Dr. Judah Folkman Proposes Starving Tumors',
+        body: 'Surgeon Judah Folkman published a bold idea in the New England Journal of Medicine: tumors depend on recruiting new blood vessels to grow, so blocking blood-vessel growth could stop cancer. For years, many scientists dismissed the concept—until the chemical trigger itself was finally discovered.'
+      },
+      {
+        heading: '1989 — Napoleone Ferrara Isolates VEGF',
+        body: 'Working at Genentech, researcher Napoleone Ferrara and his team isolated and cloned Vascular Endothelial Growth Factor (VEGF)—proving that a single specific protein was the master switch telling blood vessels to sprout.'
+      },
+      {
+        heading: '1997 — Engineering a "Humanized" Antibody',
+        body: 'A mouse antibody could block VEGF in the lab, but human immune systems reject pure mouse proteins. Scientists kept just the ~7% VEGF-grabbing tips and grafted them onto a ~93% human IgG1 antibody framework—creating Bevacizumab.'
+      },
+      {
+        heading: '2004 — First FDA-Approved Anti-Angiogenic Therapy',
+        body: 'In February 2004, the FDA approved Bevacizumab (Avastin®) for metastatic colorectal cancer—validating Folkman’s 33-year-old theory and launching an entirely new pillar of targeted cancer medicine.'
+      }
+    ];
+
+    function selectYear(idx) {
+      document.querySelectorAll('.year-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+      document.getElementById('yrHeading').textContent = timelineItems[idx].heading;
+      document.getElementById('yrBody').textContent = timelineItems[idx].body;
+    }
+  </script>
+</body>
+</html>
